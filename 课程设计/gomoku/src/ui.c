@@ -178,6 +178,16 @@ static void drawStatus(const Game *game)
 
 }
 
+static void drawRestart() {
+    DrawRectangleGradientH(480, 15, 130, 30, RAYWHITE, GRAY);
+    DrawText("Restart", 500, 20, 24, DARKGRAY);
+}
+
+static void drawLastMove(const Game *game) {
+    if (game->status == GAME_PLAYING && game->moveCount > 0) {
+        DrawCircle(BOARD_LEFT+game->lastMove.col * CELL_SIZE, BOARD_TOP+game->lastMove.row * CELL_SIZE, 4.0f, RED);
+    }
+}
 
 // 绘制整个游戏
 void uiDrawGame(const Game *game)
@@ -191,6 +201,10 @@ void uiDrawGame(const Game *game)
     drawStones(game);
 
     drawStatus(game);
+
+    drawRestart();
+
+    drawLastMove(game);
 
     EndDrawing();
 }
@@ -233,4 +247,15 @@ int uiGetClickedMove(Move *move)
     move->col = col;
 
     return 1;
+}
+
+int uiGetRestartPressed(void)
+{
+    if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+        return 0;
+    }
+
+    Rectangle restart = {480, 15, 130, 30};
+
+    return CheckCollisionPointRec(GetMousePosition(), restart);
 }

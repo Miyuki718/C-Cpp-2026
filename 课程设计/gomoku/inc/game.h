@@ -10,6 +10,7 @@ typedef struct {
     GameMode mode;
     AIDifficulty difficulty;
     int moveCount;
+    Move lastMove;
 
 } Game;
 

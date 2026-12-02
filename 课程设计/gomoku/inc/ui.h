@@ -12,5 +12,5 @@ int uiWindowShouldClose(void);
 
 void uiDrawGame(const Game *game);
 int uiGetClickedMove(Move *move);
-
+int uiGetRestartPressed();
 #endif

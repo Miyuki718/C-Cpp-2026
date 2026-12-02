@@ -5,6 +5,7 @@
 #include "game.h"
 #include "board.h"
 #include "rules.h"
+#include "common.h"
 
 void initGame(Game *game, GameMode mode, AIDifficulty difficulty) {
     initBoard(game->board);
@@ -25,6 +26,8 @@ int gamePlayMove(Game *game, Move move) {
     }
 
     game->moveCount++;
+
+    game->lastMove = move;
 
     if (checkWin(game->board, move.row, move.col, game->currentPlayer)) {
         if (game->currentPlayer == BLACK) {
